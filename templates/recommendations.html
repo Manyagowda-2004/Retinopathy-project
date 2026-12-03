@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treatment Recommendations - Diabetic Retinopathy</title>
+  <link href="{{ url_for('static', filename='bootstrap.css')}}" rel="stylesheet" />
+  <link href="{{ url_for('static', filename='animate.css')}}" rel="stylesheet" />
+  <link href="{{ url_for('static', filename='theme.css')}}" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #0f7460 0%, #1b9b7a 50%, #5eccb8 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .floating-shapes {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .shape {
+      position: absolute;
+      opacity: 0.08;
+      border-radius: 50%;
+    }
+    
+    .shape1 { width: 280px; height: 280px; background: white; top: -140px; left: -140px; animation: float 28s infinite ease-in-out; }
+    .shape2 { width: 180px; height: 180px; background: white; bottom: 8%; right: 3%; animation: float 32s infinite ease-in-out reverse; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-50px) rotate(180deg); }
+    }
+    
+    .container { position: relative; z-index: 1; }
+    
+    .navbar {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      border-bottom: 3px solid #1b9b7a;
+    }
+    
+    .page-section { position: relative; z-index: 1; padding: 2rem 0; }
+    
+    .content-wrapper {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 0 40px rgba(27, 155, 122, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-bottom: 2rem;
+      animation: slideInUp 0.8s ease-out;
+    }
+    
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .section-title {
+      color: #0f7460;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid #1b9b7a;
+    }
+    
+    .rec-badge { display: inline-block; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .rec-badge-action { background: linear-gradient(135deg, #d4f5e8 0%, #c3efe1 100%); color: #0f7460; border: 1px solid #b3e9d6; }
+    .rec-badge-frequency { background: linear-gradient(135deg, #e8f4f1 0%, #d8ede7 100%); color: #1b9b7a; border: 1px solid #c3e6dd; }
+    
+    .rec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      animation: fadeInUp 0.6s ease-out 0.2s backwards;
+    }
+    
+    .rec-table th, .rec-table td { 
+      border: 1px solid #e0e0e0;
+      padding: 1rem;
+      text-align: left;
+    }
+    
+    .rec-table th {
+      background: linear-gradient(135deg, #1b9b7a 0%, #0f7460 100%);
+      color: white;
+      font-weight: 700;
+    }
+    
+    .rec-table tbody tr {
+      transition: all 0.3s;
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+    
+    .rec-table tbody tr:nth-child(1) { animation-delay: 0.3s; }
+    .rec-table tbody tr:nth-child(2) { animation-delay: 0.4s; }
+    .rec-table tbody tr:nth-child(3) { animation-delay: 0.5s; }
+    .rec-table tbody tr:nth-child(4) { animation-delay: 0.6s; }
+    .rec-table tbody tr:nth-child(5) { animation-delay: 0.7s; }
+    
+    .rec-table tbody tr:hover {
+      background: #f0faf7;
+      box-shadow: inset 0 0 20px rgba(27, 155, 122, 0.1);
+    }
+    
+    .clinical-notes-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 0 40px rgba(27, 155, 122, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeInUp 0.6s ease-out 0.4s backwards;
+    }
+    
+    .clinical-notes-card h3 {
+      color: #0f7460;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #1b9b7a;
+    }
+    
+    .clinical-notes-card p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    .risk-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 0 40px rgba(27, 155, 122, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out 0.5s backwards;
+    }
+    
+    .risk-card-header {
+      background: linear-gradient(135deg, #1b9b7a 0%, #0f7460 100%);
+      color: white;
+      padding: 1rem 1.5rem;
+      font-weight: 700;
+    }
+    
+    .risk-card-body {
+      padding: 1.5rem;
+    }
+    
+    .risk-card-body ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .risk-card-body li {
+      padding: 0.5rem 0;
+      color: #555;
+      border-left: 3px solid #1b9b7a;
+      padding-left: 1rem;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+  </div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="/"><span class="text-primary">Diabetic</span>Retinopathy</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/patient/add">Track Patient</a></li>
+            <li class="nav-item"><a class="nav-link" href="/calibration/upload">Calibration</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-section">
+    <div class="container">
+      <div class="content-wrapper">
+        <h1 class="section-title">
+          <span style="font-size: 2rem;">🏥</span> Treatment Recommendations
+        </h1>
+        
+        <p style="color: #666; margin-bottom: 1.5rem; font-size: 1.05rem;">
+          These evidence-based recommendations are derived from current DR severity classification and individual risk tier for 2-step progression. 
+          <strong>All clinical decisions should be made in consultation with an ophthalmologist or retina specialist.</strong>
+        </p>
+
+        <table class="rec-table">
+          <thead>
+            <tr>
+              <th>DR Class</th>
+              <th>Risk Level</th>
+              <th>Recommended Action</th>
+              <th>Follow-up Frequency</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rec in recommendations %}
+              <tr>
+                <td><strong>{{ rec.dr_class }}</strong></td>
+                <td>
+                  <span class="rec-badge" style="background: linear-gradient(135deg, {% if rec.risk_level == 'Low' %}#d4f5e8{% elif rec.risk_level == 'Moderate' %}#ffeeca{% elif rec.risk_level == 'High' %}#ffd4d4{% else %}#ffb3b3{% endif %} 0%, {% if rec.risk_level == 'Low' %}#c3efe1{% elif rec.risk_level == 'Moderate' %}#ffd9b3{% elif rec.risk_level == 'High' %}#ffb3b3{% else %}#ff9999{% endif %} 100%); color: {% if rec.risk_level == 'Low' %}#0f7460{% elif rec.risk_level == 'Moderate' %}#d97706{% elif rec.risk_level == 'High' %}#c92a2a{% else %}#a61e4d{% endif %};">{{ rec.risk_level|upper }}</span>
+                </td>
+                <td>
+                  <span class="rec-badge rec-badge-action"><strong>{{ rec.action }}</strong></span>
+                </td>
+                <td>
+                  <span class="rec-badge rec-badge-frequency">{{ rec.frequency }}</span>
+                </td>
+                <td>{{ rec.details }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row" style="margin-top: 2rem;">
+        <div class="col-lg-8">
+          <div class="clinical-notes-card">
+            <h3>📋 Clinical Treatment Modalities</h3>
+            <p>
+              <strong style="color: #0f7460;">Anti-VEGF Injections:</strong> Ranibizumab (Lucentis), Aflibercept (Eylea), and Bevacizumab (Avastin) are 
+              the cornerstone agents used to slow DR progression by reducing vascular permeability and inhibiting pathological neovascularization. 
+              Monthly injections are typically administered for the first 3-4 months, then extended if needed.
+            </p>
+            <p>
+              <strong style="color: #0f7460;">Laser Photocoagulation:</strong> Panretinal photocoagulation (PRP) is the gold standard for proliferative DR to 
+              reduce the risk of neovascular complications and vitreous hemorrhage. Multiple sessions may be required across the temporal periphery.
+            </p>
+            <p>
+              <strong style="color: #0f7460;">Vitrectomy:</strong> Surgical removal of the vitreous may be necessary for severe vitreous hemorrhage, 
+              severe tractional retinal detachment, or failed PRP response. Post-operative optical rehabilitation is essential.
+            </p>
+            <p>
+              <strong style="color: #0f7460;">Glycemic & BP Control:</strong> Tight control of blood glucose (HbA1c &lt; 7%) and blood pressure (BP &lt; 130/80) 
+              is essential to slow DR progression regardless of primary treatment approach. Statin therapy is also recommended.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="risk-card">
+            <div class="risk-card-header">
+              📊 Risk Stratification Legend
+            </div>
+            <div class="risk-card-body">
+              <ul>
+                <li><strong style="color: #0f7460;">Low:</strong> &lt;15% 24-month risk</li>
+                <li><strong style="color: #1b9b7a;">Moderate:</strong> 15-35% 24-month risk</li>
+                <li><strong style="color: #d97706;">High:</strong> 35-60% 24-month risk</li>
+                <li><strong style="color: #c92a2a;">Very High:</strong> &gt;60% 24-month risk</li>
+              </ul>
+              <p style="margin-top: 1rem; font-size: 0.85rem; color: #666; border-top: 1px solid #e0e0e0; padding-top: 1rem;">
+                Risk tier directly determines follow-up frequency, treatment urgency, and intensity of monitoring required.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='jquery-3.5.1.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='wow.min.js') }}"></script>
+  <script>
+    if (typeof WOW !== 'undefined') { new WOW().init(); }
+  </script>
+</body>
+</html>
