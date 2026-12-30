@@ -1,217 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
-  <meta name="copyright" content="MACode ID, https://macodeid.com/">
-
-  <title>One Health - Medical Center HTML5 Template</title>
-
-  <link href="{{ url_for('static', filename='maicons.css')}}" rel="stylesheet" />
-
-  <link href="{{ url_for('static', filename='bootstrap.css')}}" rel="stylesheet" />
-
-  <link href="{{ url_for('static', filename='owl.carousel.css')}}" rel="stylesheet" />
-
-  <link href="{{ url_for('static', filename='animate.css')}}" rel="stylesheet" />
-
-  <link href="../static/css/theme.css" rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css"
-    integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
-
-  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
-  <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2b">
+  <title>RetinaAI | Diabetic Retinopathy Screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='bootstrap.css') }}" rel="stylesheet">
+  <style>
+    :root{--navy:#071b2b;--navy2:#0c2a3c;--teal:#26c6b5;--mint:#dff8f3;--ink:#142d3b;--muted:#6d8290;--line:#e5edf0;--paper:#f5f9fa}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    .topbar{height:76px;background:rgba(7,27,43,.97);display:flex;align-items:center;position:relative;z-index:5;box-shadow:0 8px 30px #061a2b22}
+    .navwrap{width:min(1160px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{font:800 21px Manrope,sans-serif;color:#fff;text-decoration:none;letter-spacing:-.7px}.brand span{color:var(--teal)}
+    .navlinks{display:flex;gap:28px}.navlinks a{color:#c5d8df;text-decoration:none;font-size:14px;transition:color .2s}.navlinks a:hover{color:var(--teal)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 20%,#1c6b75 0,transparent 27%),linear-gradient(120deg,#071b2b,#0c3547 70%,#10505a);color:white;padding:72px 0 110px}
+    .hero:before,.hero:after{content:'';position:absolute;border:1px solid #75eee033;border-radius:50%;width:420px;height:420px;right:-110px;top:-250px;animation:orbit 18s linear infinite}.hero:after{width:580px;height:580px;right:-190px;top:-330px;animation-duration:28s}
+    .hero-inner{width:min(1160px,92%);margin:auto;position:relative;z-index:1}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:#a8f4e9;background:#ffffff12;border:1px solid #ffffff24;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px #26c6b522;animation:pulse 1.8s infinite}
+    h1{font:800 clamp(36px,5vw,58px)/1.12 Manrope,sans-serif;letter-spacing:-2px;max-width:760px;margin:22px 0 15px}.hero p{color:#c1d7df;font-size:16px;max-width:650px;line-height:1.8;margin:0}.hero-stats{display:flex;gap:32px;margin-top:34px;color:#b6ccd4;font-size:13px}.hero-stats strong{display:block;color:white;font:700 18px Manrope;margin-bottom:3px}
+    .main{width:min(1160px,92%);margin:-54px auto 70px;position:relative;z-index:2}.panel{background:#fff;border:1px solid #e6eef0;border-radius:22px;box-shadow:0 22px 70px #102f4012;overflow:hidden;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.panel-head{padding:27px 32px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}.panel-head h2{font:800 21px Manrope;margin:0 0 5px}.panel-head p{margin:0;color:var(--muted);font-size:13px}.secure{font-size:12px;color:#288b7e;background:#e9faf6;border-radius:99px;padding:8px 12px;white-space:nowrap}
+    .upload-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;padding:30px 32px 34px}.dropzone{min-height:300px;border:1.5px dashed #b8d2d5;border-radius:18px;background:linear-gradient(145deg,#f9fdfd,#f0faf8);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;position:relative;transition:.25s;cursor:pointer}.dropzone:hover,.dropzone.dragover{border-color:var(--teal);background:#eafaf7;transform:translateY(-3px);box-shadow:0 12px 30px #26c6b51a}.upload-icon{width:62px;height:62px;border-radius:18px;background:#dff8f3;color:#168d80;display:grid;place-items:center;margin:0 auto 17px;font-size:28px}.dropzone h3{font:700 17px Manrope;margin:0 0 7px}.dropzone p{color:var(--muted);font-size:13px;margin:0}.dropzone small{display:block;color:#91a2aa;margin-top:13px}.dropzone input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.preview-wrap{display:none;margin-top:16px;text-align:left}.preview-wrap.visible{display:block;animation:fade .35s}.preview-img{width:100%;height:180px;object-fit:contain;background:#071b2b;border-radius:12px}.file-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}.action-col{display:flex;flex-direction:column;justify-content:space-between}.info-card{background:#f6f9fa;border:1px solid var(--line);border-radius:16px;padding:20px}.info-card h3{font:700 15px Manrope;margin:0 0 12px}.info-list{list-style:none;padding:0;margin:0}.info-list li{display:flex;gap:10px;color:#607581;font-size:13px;line-height:1.55;margin:10px 0}.tick{color:#159b8b;font-weight:800}.submit-btn{width:100%;border:0;border-radius:12px;padding:15px 20px;background:linear-gradient(100deg,#159e91,#27c9b5);color:#062b32;font:800 14px Manrope;letter-spacing:.2px;box-shadow:0 10px 22px #19b5a52e;transition:transform .2s,box-shadow .2s;cursor:pointer}.submit-btn:hover{transform:translateY(-2px);box-shadow:0 15px 28px #19b5a545}.submit-btn:disabled{opacity:.65;cursor:wait;transform:none}.hint{font-size:11px;color:#8a9ba3;text-align:center;margin-top:10px}
+    .result{margin:0 32px 32px;border:1px solid #dcefeb;background:linear-gradient(135deg,#f4fcfa,#fff);border-radius:18px;padding:25px;animation:rise .55s both}.result h3{font:800 19px Manrope;margin:0 0 15px}.result-mark{display:inline-block;background:#dff8f3;color:#087c70;padding:7px 12px;border-radius:8px;font-weight:700}.result p{color:#526a76}.result img{max-width:100%;border-radius:12px}.result table{width:100%;margin-top:12px}.result td{padding:10px;border-bottom:1px solid #e5efed;font-size:13px}.footer{text-align:center;color:#91a2aa;font-size:12px;padding:0 0 35px}.flash{margin:20px 32px 0;padding:12px 15px;background:#fff5e8;border:1px solid #f3d7ad;border-radius:10px;color:#80571d;font-size:13px}
+    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pulse{50%{box-shadow:0 0 0 9px #26c6b510}}@keyframes orbit{to{transform:rotate(360deg)}}
+    @media(max-width:760px){.hero{padding:55px 0 95px}.hero-stats{gap:18px;flex-wrap:wrap}.upload-layout{grid-template-columns:1fr;padding:22px}.panel-head{padding:22px;align-items:flex-start;flex-direction:column}.result{margin:0 22px 22px}.navlinks{gap:12px}.navlinks a{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
 </head>
-
 <body>
-
-  <!-- Back to top button -->
-  <div class="back-to-top"></div>
-
-  <header>
-
-
-    <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
-      <div class="container">
-        <a class="navbar-brand" href="#"><span class="text-primary">Diabetic</span>Retinopathy</a>
-
-
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupport"
-          aria-controls="navbarSupport" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarSupport">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="/patient/add">Track Patient</a></li>
-            <li class="nav-item"><a class="nav-link" href="/recommendations">Treatment Guide</a></li>
-            <li class="nav-item"><a class="nav-link" href="/calibration/upload">Calibrate Risk</a></li>
-          </ul>
-        </div> <!-- .navbar-collapse -->
-      </div> <!-- .container -->
-    </nav>
-  </header>
-
-  <!-- <div class="page-hero bg-image overlay-dark" style="background-image: url(../static/img/eye-image.jpg);">
-    <div class="hero-section">
-      <div class="container text-center wow zoomIn">
-        <span class="subhead">Let's make your life happier</span>
-        <h1 class="display-4">Healthy Living</h1> -->
-  <!-- <a href="#" class="btn btn-primary">Let's Consult</a> -->
-  <!-- </div>
-    </div>
-  </div> -->
-
-
-  <div class="page-section">
-    <div class="container">
-      <h1 class="text-center wow fadeInUp">Classification of Diabetic Retinopathy</h1>
-
-      <div class="row mt-5 ">
-        <div class="col-12 col-sm-6 py-2 wow fadeInLeft">
-          <form method="post" action="{{ url_for('upload_image')}}" enctype="multipart/form-data" class="main-form">
-          <input type="file" class="form-control" name="file" id="file">
-
-          <div class="col-12 col-sm-6 py-2 wow fadeInLeft">
-
-            <div class="col-12 col-sm-6 py-2 wow fadeInLeft">
-              <img id="blah" src="#" alt="your image" />
-            </div>
-          </div>
-         
-
-
-
-
-          <button type="submit" class="btn btn-primary mt-3 wow zoomIn">Submit</button>
-          </form>
-        </div>
-        <!-- <div class="col-12 col-sm-6 py-2 wow fadeInLeft">
-
-        </div>
-        <div class="col-12 col-sm-6 py-2 wow fadeInLeft"></div>
-
-        <div class="col-12 col-sm-6 py-2 wow fadeInLeft">
-          <img id="blah" src="{{ img }}" alt="your image" />
-        </div>
-      </div> -->
-
-        
-
-    </div>
-
-    <br>
-    <div class="row mt-5">
-      <div class="col-12 col-sm-6 py-2 wow fadeInRight" id="result">
-          {% if predictions %}
-          <h4>Top Predictions</h4>
-          <ul>
-            {% for p in predictions %}
-              <li>{{ p.class }} — {{ '%.2f'|format(p.confidence) }}%</li>
-            {% endfor %}
-          </ul>
-          {% endif %}
-
-          {% if heatmap %}
-            <h5>Heatmap</h5>
-            <img src="/{{ heatmap.replace('\\\\','/') }}" alt="heatmap" style="max-width:100%" />
-          {% else %}
-            <p>This image most likely belongs to <mark> <strong> {{aclass}} </strong> </mark> with a <mark> <strong> {{ascore}} </strong> </mark> percent confidence</p>
-          {% endif %}
-
-          {% if risk %}
-          <div style="margin-top:1.5rem; padding:1rem; border:2px solid #ddd; border-radius:8px; background:#f9f9f9;">
-            <h5 style="color:#333;">Risk of 2-Step Worsening</h5>
-            <table style="width:100%; font-size:0.9rem; border-collapse:collapse;">
-              <tr style="border-bottom:1px solid #eee;">
-                <td style="padding:0.5rem;"><strong>Risk Level:</strong></td>
-                <td style="padding:0.5rem;"><span style="color:{% if risk.risk_level == 'low' %}green{% elif risk.risk_level == 'moderate' %}orange{% elif risk.risk_level == 'high' %}red{% else %}darkred{% endif %};font-weight:bold;">{{ risk.risk_level|upper }}</span></td>
-              </tr>
-              <tr style="border-bottom:1px solid #eee;">
-                <td style="padding:0.5rem;"><strong>6-Month Risk:</strong></td>
-                <td style="padding:0.5rem;">{{ '%.1f'|format(risk.progression_risk_6m * 100) }}%</td>
-              </tr>
-              <tr style="border-bottom:1px solid #eee;">
-                <td style="padding:0.5rem;"><strong>12-Month Risk:</strong></td>
-                <td style="padding:0.5rem;">{{ '%.1f'|format(risk.progression_risk_12m * 100) }}%</td>
-              </tr>
-              <tr style="border-bottom:1px solid #eee;">
-                <td style="padding:0.5rem;"><strong>24-Month Risk:</strong></td>
-                <td style="padding:0.5rem;">{{ '%.1f'|format(risk.progression_risk_24m * 100) }}%</td>
-              </tr>
-              <tr>
-                <td style="padding:0.5rem;"><strong>Median Time to 50% Risk:</strong></td>
-                <td style="padding:0.5rem;">{{ '%.1f'|format(risk.time_to_2_step_months) }} months</td>
-              </tr>
-            </table>
-            <p style="font-size:0.85rem;margin-top:0.8rem;color:#666;"><em>*Risk estimates based on current DR severity class and model confidence.</em></p>
-          </div>
-          {% endif %}
-      </div>
-    </div>
-  </div>
-   <!-- .page-section -->
-
-
-
-
-  <hr>
-
-  </div>
-  </footer>
-
-
-
-  <script src="{{url_for('static', filename='jquery-3.5.1.min.js')}}"></script>
-
-  <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
-
-  <script src="{{url_for('static', filename='owl.carousel.min.js')}}"></script>
-
-  <script src="{{url_for('static', filename='wow.min.js')}}"></script>
-
-  <script src="../static/js/theme.js"></script>
-
+  <header class="topbar"><div class="navwrap"><a class="brand" href="{{ url_for('home') }}"><span>Retina</span>AI</a><nav class="navlinks"><a href="{{ url_for('home') }}">Overview</a><a href="{{ url_for('home1') }}">Screening</a><a href="{{ url_for('recommendations_page') }}">Care guide</a></nav></div></header>
+  <section class="hero"><div class="hero-inner"><span class="eyebrow"><i class="pulse"></i> AI-assisted retinal screening</span><h1>See the signs early.<br><span style="color:#54dfcf">Protect tomorrow.</span></h1><p>Upload a retinal fundus image to receive an AI-generated diabetic retinopathy screening result and supporting risk insights.</p><div class="hero-stats"><div><strong>5 stages</strong>Severity classification</div><div><strong>Image-based</strong>AI screening support</div><div><strong>Fast review</strong>Results in moments</div></div></div></section>
+  <main class="main"><section class="panel"><div class="panel-head"><div><h2>Retinal image analysis</h2><p>Select a clear fundus photograph to begin screening.</p></div><span class="secure">● Private session upload</span></div>
+    {% with messages = get_flashed_messages() %}{% if messages %}{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+    <form id="uploadForm" method="post" action="{{ url_for('upload_image') }}" enctype="multipart/form-data"><div class="upload-layout"><div><label class="dropzone" id="dropzone" for="file"><input type="file" name="file" id="file" accept=".png,.jpg,.jpeg,.gif,image/*" required><div><div class="upload-icon">↥</div><h3>Drop your retinal image here</h3><p>or click to browse from your device</p><small>PNG, JPG or JPEG · Maximum 16 MB</small><div class="preview-wrap" id="previewWrap"><img id="previewImage" class="preview-img" alt="Selected retinal image preview"><div class="file-meta"><span id="fileName"></span><span id="fileSize"></span></div></div></div></label></div>
+    <div class="action-col"><div class="info-card"><h3>For the best screening result</h3><ul class="info-list"><li><span class="tick">✓</span> Use a clear, centred retinal fundus image.</li><li><span class="tick">✓</span> Avoid glare, blur and heavy shadows.</li><li><span class="tick">✓</span> Upload one image at a time.</li><li><span class="tick">✓</span> Review AI output with a qualified eye-care professional.</li></ul></div><div style="margin-top:18px"><button class="submit-btn" id="submitBtn" type="submit">Analyse retinal image&nbsp; →</button><p class="hint" id="submitHint">AI screening support · Not a medical diagnosis</p></div></div></div></form>
+    {% if aclass or predictions or risk %}<section class="result" id="result"><h3>Screening result</h3>{% if aclass %}<p>Predicted category: <span class="result-mark">{{ aclass }}</span>{% if ascore is not none %} · Confidence: <strong>{{ ascore }}%</strong>{% endif %}</p>{% endif %}{% if predictions %}<h4>Top predictions</h4><table>{% for p in predictions %}<tr><td>{{ p.class }}</td><td>{{ '%.2f'|format(p.confidence) }}%</td></tr>{% endfor %}</table>{% endif %}{% if heatmap %}<h4 style="margin-top:18px">Model attention heatmap</h4><img src="/{{ heatmap|replace('\\\\','/') }}" alt="Model heatmap">{% endif %}{% if risk %}<h4 style="margin-top:20px">Progression risk estimate</h4><table><tr><td>Risk level</td><td><strong>{{ risk.risk_level|upper }}</strong></td></tr><tr><td>6-month estimate</td><td>{{ '%.1f'|format(risk.progression_risk_6m * 100) }}%</td></tr><tr><td>12-month estimate</td><td>{{ '%.1f'|format(risk.progression_risk_12m * 100) }}%</td></tr><tr><td>24-month estimate</td><td>{{ '%.1f'|format(risk.progression_risk_24m * 100) }}%</td></tr></table>{% endif %}<p class="hint">Screening estimates are informational and must not replace a clinical examination.</p></section>{% endif %}
+  </section></main><footer class="footer">RetinaAI · AI-assisted diabetic retinopathy screening</footer>
   <script>
-    function readURL(input) {
-      if (input.files && input.files[0]) {
-        var reader = new FileReader();
-
-        reader.onload = function (e) {
-          $('#blah').attr('src', e.target.result);
-        }
-
-        reader.readAsDataURL(input.files[0]);
-      }
-    }
-
-    $("#file").change(function () {
-      readURL(this);
-    });
+    const input=document.getElementById('file'),zone=document.getElementById('dropzone'),wrap=document.getElementById('previewWrap'),img=document.getElementById('previewImage'),nameEl=document.getElementById('fileName'),sizeEl=document.getElementById('fileSize'),form=document.getElementById('uploadForm'),button=document.getElementById('submitBtn');
+    function showFile(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');input.value='';return}if(file.size>16*1024*1024){alert('Please choose an image smaller than 16 MB.');input.value='';return}const reader=new FileReader();reader.onload=e=>{img.src=e.target.result;wrap.classList.add('visible');nameEl.textContent=file.name;sizeEl.textContent=(file.size/1024/1024).toFixed(2)+' MB'};reader.readAsDataURL(file)}
+    input.addEventListener('change',()=>showFile(input.files[0]));['dragenter','dragover'].forEach(evt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.add('dragover')}));['dragleave','drop'].forEach(evt=>zone.addEventListener(evt,e=>{e.preventDefault();zone.classList.remove('dragover')}));zone.addEventListener('drop',e=>{if(e.dataTransfer.files.length){input.files=e.dataTransfer.files;showFile(input.files[0])}});form.addEventListener('submit',()=>{if(input.files.length){button.disabled=true;button.textContent='Analysing image…';document.getElementById('submitHint').textContent='Please wait while the model processes your image.'}});
+    if(document.getElementById('result'))document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
   </script>
-
-  <script>
-    // If the result area contains text, animate it on load
-    document.addEventListener('DOMContentLoaded', function() {
-      var res = document.getElementById('result');
-      if (res && res.textContent && res.textContent.trim().length > 0) {
-        res.classList.add('wow','fadeInUp');
-        if (typeof WOW !== 'undefined') { new WOW().init(); }
-      }
-    });
-  </script>
-
-
-
-
-
 </body>
-
 </html>

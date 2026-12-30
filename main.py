@@ -45,6 +45,7 @@ DB_PATH = 'dr_tracking.db'  # SQLite database for patient tracking
 app = Flask(__name__)
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 
 # Admin credentials: set via environment variables for security in production.
@@ -335,7 +336,8 @@ def compute_risk_progression(class_index, confidence):
 # Load model once at startup to avoid reloading on every request
 MODEL = None
 DR_PREDICTOR = None  # Advanced predictor
-MODEL_PATH = os.path.join(os.getcwd(), "diabetic_Retina.h5")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "diabetic_Retina_fresh.h5")
 
 def load_dr_predictor_once():
     """Load advanced DR predictor if available."""
@@ -779,16 +781,20 @@ def admin_dashboard():
 def admin_logout():
     session.pop('admin_logged_in', None)
     return redirect(url_for('home'))
-@app.route('/upload_image', methods=['POST'])
+@app.route('/upload_image', methods=['GET', 'POST'])
 def upload_image():
+    # Browsers may navigate to this endpoint after a failed upload; send them
+    # back to the upload page instead of returning HTTP 405.
+    if request.method == 'GET':
+        return redirect(url_for('home1'))
     if 'file' not in request.files:
         flash('No file part')
-        return redirect(request.url)
+        return redirect(url_for('home1'))
     file = request.files['file']
     print(file)
     if file.filename == '':
         flash('No image selected for uploading')
-        return redirect(request.url)
+        return redirect(url_for('home1'))
     if file and allowed_file(file.filename):
         filename = secure_filename(file.filename)
         file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
@@ -802,7 +808,9 @@ def upload_image():
             return render_template('home.html', aclass=result.get("message"), ascore=result.get("ascore", 0))
         else:
             flash(result.get("message", "Unknown error during prediction."))
-            return redirect(request.url)
+            return redirect(url_for('home1'))
+    flash('Unsupported file type. Please upload a PNG, JPG, JPEG or GIF image.')
+    return redirect(url_for('home1'))
         
 @app.route('/display/<filename>')
 def display_image(filename):
